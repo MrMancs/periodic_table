@@ -7,7 +7,9 @@ public class Element {
     public String symbol;
     public String name;
     public String atomicMass;
+
     public String cpkHexColor;
+    public Color cpkColor;
     /*
     electronicConfiguration;
     electronegativity;
