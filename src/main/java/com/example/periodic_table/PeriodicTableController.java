@@ -1,14 +1,37 @@
 package com.example.periodic_table;
 
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 
-public class PeriodicTableController {
-    @FXML
-    private Label welcomeText;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.ResourceBundle;
+import java.util.Scanner;
 
-    @FXML
-    protected void onHelloButtonClick() {
-        welcomeText.setText("Welcome to JavaFX Application!");
+public class PeriodicTableController implements Initializable {
+    public List<Element> elements;
+
+    public void readCsv(String filename) throws FileNotFoundException {
+        elements = new ArrayList<>();
+        File fin = new File(filename);
+        Scanner sfin = new Scanner(fin);
+        while (sfin.hasNextLine()) {
+            String fileline = sfin.nextLine();
+            elements.add(new Element(fileline));
+        }
+    }
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle){
+        try {
+            readCsv("periodic-table-data.csv");
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
     }
 }
