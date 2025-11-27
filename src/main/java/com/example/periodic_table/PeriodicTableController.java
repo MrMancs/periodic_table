@@ -20,10 +20,13 @@ public class PeriodicTableController implements Initializable {
         elements = new ArrayList<>();
         File fin = new File(filename);
         Scanner sfin = new Scanner(fin);
+        String firstline = sfin.nextLine();
         while (sfin.hasNextLine()) {
             String fileline = sfin.nextLine();
             elements.add(new Element(fileline));
         }
+        sfin.close();
+        System.out.println("Elements: " + elements.size());
     }
 
     @Override
