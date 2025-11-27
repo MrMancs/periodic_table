@@ -38,7 +38,7 @@ public class Element {
         cpkHexColor = split[4];
 
         //System.out.println(cpkHexColor + "cpkhexcolor");
-        Color cpkColor = Color.TRANSPARENT;
+        cpkColor = Color.TRANSPARENT;
         if(cpkHexColor.length() == 6) {
             cpkColor = Color.web("#" + cpkHexColor);
         }

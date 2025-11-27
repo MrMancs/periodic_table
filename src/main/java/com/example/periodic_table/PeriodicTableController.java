@@ -31,7 +31,25 @@ public class PeriodicTableController implements Initializable {
             "Be", new Integer[]{2, 2}
     );
 
-    public GridPane periodicGrid;
+    public void populateSymbolPosMap(){
+        symbolPosMap = new HashMap<>();
+        symbolPosMap.put("B", new Integer[]{2, 13});
+        symbolPosMap.put("C", new Integer[]{2, 14});
+        symbolPosMap.put("N", new Integer[]{2, 5});
+        symbolPosMap.put("O", new Integer[]{2, 6});
+        symbolPosMap.put("F", new Integer[]{2, 7});
+        symbolPosMap.put("Ne", new Integer[]{2, 18});
+        symbolPosMap.put("Na", new Integer[]{3, 1});
+        symbolPosMap.put("Mg", new Integer[]{3, 2});
+        symbolPosMap.put("Al", new Integer[]{3, 13});
+        symbolPosMap.put("Si", new Integer[]{3, 14});
+        symbolPosMap.put("P", new Integer[]{3, 15});
+        symbolPosMap.put("S", new Integer[]{3, 16});
+        symbolPosMap.put("Cl", new Integer[]{3, 17});
+        symbolPosMap.put("Ar", new Integer[]{3, 18});
+    }
+
+    @FXML public GridPane periodicGrid;
 
 
     public void readCsv(String filename) throws FileNotFoundException {
@@ -93,9 +111,9 @@ public class PeriodicTableController implements Initializable {
         // place and show an element:
         //addElement(periodicGrid, 5, 13, 2, Color.web("#FFB5B5"), "B", "Boron");
 
-        for(int i = 0; i < 4; i++){
+        for(int i = 0; i < elements.size(); i++){
             Element element = elements.get(i);
-            addElement(periodicGrid, element.atomicNumber, symbolPosMap.get(element.symbol)[1], symbolPosMap.get(element.symbol)[0], element.cpkColor, element.symbol, element.name);
+            addElement(periodicGrid, element.atomicNumber, (int)i % 18, i / 18, element.cpkColor, element.symbol, element.name);
         }
     }
 }
